@@ -7,6 +7,7 @@
 <meta name="description" content="HeyGeorg — streamer and content creator in English and Spanish. Twitch, YouTube, TikTok, Instagram and sponsorships.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident creator, professional enough for a brand manager, still a gamer.
@@ -123,6 +124,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);ma
 .card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--c)}
 .mark{flex:none;width:48px;height:48px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:#fff;font:700 18px "Chakra Petch",sans-serif}
+.mark i{font-size:24px;line-height:1}
 .card b{display:block;font-size:17px}
 .card small{color:var(--mute);font-size:14px}
 .card .go{margin-inline-start:auto;color:var(--mute);font-size:20px}
@@ -175,16 +177,16 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 const EMAIL = 'contact@heygeorg.com';
 const socials = {
   en: [
-    {n:'Twitch', h:'@heygeorg', u:'https://www.twitch.tv/heygeorg', c:'#8a4bdc', k:'Tw'},
-    {n:'YouTube', h:'@heygeorg', u:'https://www.youtube.com/@heygeorg', c:'#e02a2a', k:'YT'},
-    {n:'TikTok', h:'@heygeorg', u:'https://www.tiktok.com/@heygeorg', c:'#111111', k:'TT'},
-    {n:'Instagram', h:'@heygeorgtv', u:'https://www.instagram.com/heygeorgtv/', c:'#d6336c', k:'IG'},
-    {n:'X / Twitter', h:'@heygeorg', u:'https://twitter.com/heygeorg', c:'#2b2b2b', k:'X'},
-    {n:'Discord', h:'Join the community', u:'https://discord.gg/ujhdEYHgYd', c:'#5865f2', k:'Dc'}
+    {n:'Twitch', h:'@heygeorg', u:'https://www.twitch.tv/heygeorg', c:'#8a4bdc', k:'twitch'},
+    {n:'YouTube', h:'@heygeorg', u:'https://www.youtube.com/@heygeorg', c:'#e02a2a', k:'youtube'},
+    {n:'TikTok', h:'@heygeorg', u:'https://www.tiktok.com/@heygeorg', c:'#111111', k:'tiktok'},
+    {n:'Instagram', h:'@heygeorgtv', u:'https://www.instagram.com/heygeorgtv/', c:'#d6336c', k:'instagram'},
+    {n:'X', h:'@heygeorg', u:'https://twitter.com/heygeorg', c:'#2b2b2b', k:'x-twitter'},
+    {n:'Discord', h:'Community', u:'https://discord.gg/ujhdEYHgYd', c:'#5865f2', k:'discord'}
   ]
 };
 socials.es = socials.en.map(s =>
-  s.n === 'Discord' ? {...s, h:'Únete a la comunidad'} :
+  s.n === 'Discord' ? {...s, h:'Comunidad'} :
   s.n === 'Instagram' ? {...s, h:'@heygeorgesp', u:'https://www.instagram.com/heygeorgesp/'} : s);
 const offers = {
   en: [
@@ -221,8 +223,8 @@ function render(lang){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => { const v = T[lang][el.dataset.t]; if (v) el.textContent = v; });
   grid.innerHTML = socials[lang].map(s => s.u
-    ? `<a class="card" style="--c:${esc(s.c)}" href="${esc(s.u)}" target="_blank" rel="noopener"><span class="mark">${esc(s.k)}</span><span><b>${esc(s.n)}</b><small>${esc(s.h)}</small></span><span class="go">→</span></a>`
-    : `<div class="card todo" style="--c:${esc(s.c)}"><span class="mark">${esc(s.k)}</span><span><b>${esc(s.n)}</b><small>${esc(s.h)}</small></span></div>`
+    ? `<a class="card" style="--c:${esc(s.c)}" href="${esc(s.u)}" target="_blank" rel="noopener"><span class="mark"><i class="fa-brands fa-${esc(s.k)}" aria-hidden="true"></i></span><span><b>${esc(s.n)}</b><small>${esc(s.h)}</small></span><span class="go">→</span></a>`
+    : `<div class="card todo" style="--c:${esc(s.c)}"><span class="mark"><i class="fa-brands fa-${esc(s.k)}" aria-hidden="true"></i></span><span><b>${esc(s.n)}</b><small>${esc(s.h)}</small></span></div>`
   ).join('');
   offersEl.innerHTML = offers[lang].map(o => `<div class="offer"><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p></div>`).join('');
   document.getElementById('bEN').setAttribute('aria-pressed', lang === 'en');
