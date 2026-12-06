@@ -177,10 +177,12 @@ const socials = {
     {n:'TikTok', h:'@heygeorg', u:'https://www.tiktok.com/@heygeorg', c:'#111111', k:'TT'},
     {n:'Instagram', h:'@heygeorgtv', u:'https://www.instagram.com/heygeorgtv/', c:'#d6336c', k:'IG'},
     {n:'X / Twitter', h:'@heygeorg', u:'https://twitter.com/heygeorg', c:'#2b2b2b', k:'X'},
-    {n:'Discord', h:'Join the community', u:'https://discord.gg/uz5gxktp3J', c:'#5865f2', k:'Dc'}
+    {n:'Discord', h:'Join the community', u:'https://discord.gg/ujhdEYHgYd', c:'#5865f2', k:'Dc'}
   ]
 };
-socials.es = socials.en.map(s => s.n === 'Discord' ? {...s, h:'Únete a la comunidad'} : s);
+socials.es = socials.en.map(s =>
+  s.n === 'Discord' ? {...s, h:'Únete a la comunidad'} :
+  s.n === 'Instagram' ? {...s, h:'@heygeorgesp', u:'https://www.instagram.com/heygeorgesp/'} : s);
 const offers = {
   en: [
     {t:'Sponsored streams', d:'Your product live on Twitch: shout-outs, segments or full sponsored streams.'},
